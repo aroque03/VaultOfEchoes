@@ -625,7 +625,7 @@ function toast(msg){
 
 // ---------- input wiring ----------
 const MOVE_KEYS = new Set(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","w","a","s","d","W","A","S","D"]);
-const REVEAL_SEQ = ["x","y","z"];  // typed in order reveals all secrets
+const REVEAL_SEQ = ["x","y","z","1","2","3"];  // typed in order reveals all secrets
 let revealIdx = 0;
 window.addEventListener("keydown", e=>{
   ensureAudio();

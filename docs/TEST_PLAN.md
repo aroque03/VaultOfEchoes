@@ -56,8 +56,8 @@ Expected: `0 errors` for every run. Note the warnings — "incomplete run" is
 expected only for persona 5.
 
 Hints: hidden rooms are either visible wall cracks or "audio" rooms (bump the
-humming wall 3 times). Gems flee when you get close. **X** reveals all secrets —
-use it only in persona 6, it skews classification.
+humming wall 3 times). Gems flee when you get close. Typing **X Y Z 1 2 3** in
+order reveals all secrets — use it only in persona 6, it skews classification.
 
 | # | Persona | Do | Don't | Expected type | Expected branch nodes |
 |---|---|---|---|---|---|
@@ -66,7 +66,7 @@ use it only in persona 6, it skews classification.
 | 3 | Killer | kill the purple boss each chamber, **and** the green boss in L3 | enter rooms, collect gems | killer (killer total 9) | all `boss`, `l3.greenBoss` |
 | 4 | Runner | key → exit only | everything else | runner (every total below 3) | none |
 | 5 | Dies in L2 | play normally in L1, let enemies kill you in L2 | — | any | session uploads on death, `incomplete run` warning |
-| 6 | Heavy reporter | report every bug you hit (B), 3+ per chamber; press X to find rooms fast | — | any | many reports; each report's `completed_nodes` matches the moment it was filed |
+| 6 | Heavy reporter | report every bug you hit (B), 3+ per chamber; type X Y Z 1 2 3 to find rooms fast | — | any | many reports; each report's `completed_nodes` matches the moment it was filed |
 
 While playing, confirm each seeded bug appears where the agreed table says, and
 nowhere else:
@@ -195,9 +195,10 @@ phase is still 1.
 - **The Killer tiebreak ignores the green boss.** It checks only the purple
   `boss` completion, so a tied player whose first branch was the green boss
   doesn't get Killer from the tiebreak.
-- **Typing X Y Z is an undocumented reveal cheat** available to every participant. It
-  opens all hidden rooms, which makes anyone look like an Explorer. Recommend
-  gating it behind a QA URL flag for the study.
+- **Typing X Y Z 1 2 3 is an undocumented reveal cheat** available to every participant. It
+  opens all hidden rooms, which makes anyone look like an Explorer. The six-key
+  sequence makes an accidental trigger unlikely, but it is still not gated;
+  consider a QA URL flag if the study needs it fully locked.
 - **Known issue — simultaneous uploads can leave weights briefly stale.** Each
   upload recalculates from all sessions, but a slower recalculation that started
   earlier can finish last and overwrite a newer one. Nothing is lost (sessions
